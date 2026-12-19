@@ -1,17 +1,17 @@
 # AniLiberty tvOS
 
-Это отдельное приложение для **Apple TV (tvOS)** для просмотра каталога AniLiberty. Проект не является iOS-приложением; его исходники находятся в `AnilibriaTV/`.
+This is a standalone **Apple TV (tvOS)** app for browsing the AniLiberty catalog. It is not an iOS app; its source code is in `AnilibriaTV/`.
 
-## Основа и авторство
+## Background and attribution
 
-Приложение создано на основе исходного iOS-клиента AniLiberty, автор которого — [Иван Морозов (@Allui)](https://github.com/Allui). Исходный проект: [anilibria-ios](https://github.com/anilibria/anilibria-ios). В этой версии интерфейс и приложение адаптированы для tvOS.
+This app is based on the original AniLiberty iOS client by [Ivan Morozov (@Allui)](https://github.com/Allui). Original project: [anilibria-ios](https://github.com/anilibria/anilibria-ios). The interface and app in this version have been adapted for tvOS.
 
-## Сборка
+## Build
 
-Откройте `Anilibria.xcodeproj` в Xcode, выберите схему `AniLiberty` и соберите таргет `Anilibria TV` для tvOS. Минимальная версия tvOS, заданная в проекте, — 15.0. Для установки на устройство потребуется настроить подпись приложения и provisioning profile в Xcode.
+Open `Anilibria.xcodeproj` in Xcode, select the `AniLiberty` scheme, and build the `Anilibria TV` target for tvOS. The minimum tvOS version configured in the project is 15.0. To install the app on a device, configure code signing and a provisioning profile in Xcode.
 
-## Использование кода и лицензия
+## Code use and license
 
-Исходный клиент и этот основанный на нём проект распространяются на условиях **GNU General Public License v3.0 (GPL-3.0)**. При использовании, изменении или распространении кода соблюдайте условия GPL-3.0 и сохраняйте требуемые уведомления об авторстве и лицензии. Полный текст лицензии находится в файле [`LICENSE`](LICENSE).
+The original client and this project based on it are distributed under the **GNU General Public License v3.0 (GPL-3.0)**. When using, modifying, or distributing the code, comply with GPL-3.0 and preserve the required copyright and license notices. The full license text is available in [`LICENSE`](LICENSE).
 
-Автор исходного iOS-клиента: © 2020 Иван Морозов. Изменения для tvOS внесены в этот проект; содействие при разработке оказывал GitHub Copilot — ИИ-помощник для программирования.
+Original iOS client author: © 2020 Ivan Morozov. tvOS-specific changes were made in this project with assistance from GitHub Copilot, an AI programming assistant.
