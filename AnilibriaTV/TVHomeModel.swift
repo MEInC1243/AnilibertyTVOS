@@ -57,13 +57,20 @@ final class TVHomeModel: ObservableObject {
         guard let token = TVTokenStore.read() else { return }
         do {
             accountName = try await TVAPI.profile(token: token)
+        } catch {
+            if isUnauthorized(error) {
+                TVTokenStore.delete()
+            }
+            authError = "Не удалось проверить сохранённую сессию: \(authErrorDetails(for: error))"
+            return
+        }
+
+        do {
             favorites = try await TVAPI.favorites(token: token)
             await refreshFavoriteUpdates()
         } catch {
-            TVTokenStore.delete()
-            accountName = nil
             favorites = []
-            favoriteUpdates = []
+            authError = "Сессия восстановлена, но избранное не загрузилось: \(authErrorDetails(for: error))"
         }
     }
 
@@ -79,22 +86,56 @@ final class TVHomeModel: ObservableObject {
         isAuthenticating = true
         authError = nil
         defer { isAuthenticating = false }
+
+        let token: String
         do {
-            let token = try await TVAPI.login(login: trimmedLogin, password: password)
+            token = try await TVAPI.login(login: trimmedLogin, password: password)
+        } catch {
+            authError = "Ошибка запроса входа: \(authErrorDetails(for: error))"
+            return
+        }
+
+        do {
             try TVTokenStore.save(token)
+        } catch {
+            authError = "Не удалось сохранить сессию на устройстве: \(authErrorDetails(for: error))"
+            return
+        }
+
+        do {
             accountName = try await TVAPI.profile(token: token)
+        } catch {
+            if isUnauthorized(error) {
+                TVTokenStore.delete()
+            }
+            accountName = nil
+            authError = "Сервер принял данные входа, но профиль не загрузился: \(authErrorDetails(for: error))"
+            return
+        }
+
+        do {
             favorites = try await TVAPI.favorites(token: token)
             await refreshFavoriteUpdates()
         } catch {
-            TVTokenStore.delete()
-            accountName = nil
             favorites = []
-            if let tvError = error as? TVAPIError {
-                authError = tvError.description
-            } else {
-                authError = "Не удалось войти. Проверьте логин и пароль и попробуйте снова."
-            }
+            authError = "Вход выполнен как \(accountName ?? "пользователь"), но избранное не загрузилось: \(authErrorDetails(for: error))"
         }
+    }
+
+    private func authErrorDetails(for error: Error) -> String {
+        if let apiError = error as? TVAPIError {
+            return "\(apiError.description) (HTTP \(apiError.statusCode))"
+        }
+        if let urlError = error as? URLError {
+            return "Сетевая ошибка (\(urlError.code.rawValue)): \(urlError.localizedDescription)"
+        }
+        let nsError = error as NSError
+        return "\(nsError.domain), код \(nsError.code)"
+    }
+
+    private func isUnauthorized(_ error: Error) -> Bool {
+        guard let apiError = error as? TVAPIError else { return false }
+        return apiError.statusCode == 401 || apiError.statusCode == 403
     }
 
     func signOut() {
