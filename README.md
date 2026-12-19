@@ -1,32 +1,17 @@
-# AniLiberty
-iOS клиент для сайта [AniLiberty](https://aniliberty.top)
+# AniLiberty tvOS
 
-## Информация
-|Версия приложения |iOS/iPad.           |macOS                 |
-|------------------|--------------------|----------------------|
-| 1.0.1..<1.1.4    | iOS 11.2 и новее   | macOS 10.15 и новее  | 
-| 1.2.0...         | iOS 13.0 и новее   | macOS 11 и новее     |
+Это отдельное приложение для **Apple TV (tvOS)** для просмотра каталога AniLiberty. Проект не является iOS-приложением; его исходники находятся в `AnilibriaTV/`.
 
+## Основа и авторство
 
-## Установка
-Приложение вы можете собрать самостоятельно, либо скачать посдедний релиз [отсюда](https://github.com/anilibria/anilibria-ios/releases).
+Приложение создано на основе исходного iOS-клиента AniLiberty, автор которого — [Иван Морозов (@Allui)](https://github.com/Allui). Исходный проект: [anilibria-ios](https://github.com/anilibria/anilibria-ios). В этой версии интерфейс и приложение адаптированы для tvOS.
 
-Установить ipa на ваш девайс вы можете c помощью AltStore
-  - Офф сайт: [altstore.io](https://altstore.io/)
+## Сборка
 
-Другие способы можете поискать в интернете.
+Откройте `Anilibria.xcodeproj` в Xcode, выберите схему `AniLiberty` и соберите таргет `Anilibria TV` для tvOS. Минимальная версия tvOS, заданная в проекте, — 15.0. Для установки на устройство потребуется настроить подпись приложения и provisioning profile в Xcode.
 
-## Планы на будущее
-- ~~Адаптация интерфейса для iPad~~.
-- ~~Темная тема~~.
-- Скачивание сериалов через торрент.
+## Использование кода и лицензия
 
-# Лицензия #
-Исходный код распостраняется под лицензией GPL v3
+Исходный клиент и этот основанный на нём проект распространяются на условиях **GNU General Public License v3.0 (GPL-3.0)**. При использовании, изменении или распространении кода соблюдайте условия GPL-3.0 и сохраняйте требуемые уведомления об авторстве и лицензии. Полный текст лицензии находится в файле [`LICENSE`](LICENSE).
 
-> Copyright (C) 2020 [Ivan Morozov](https://github.com/Allui)
-> 
-> This program is free software; you can redistribute it and/or modify
-> it under the terms of the GNU General Public License as published by
-> the Free Software Foundation; either version 3 of the License.
-# AnilibertyTVOS
+Автор исходного iOS-клиента: © 2020 Иван Морозов. Изменения для tvOS внесены в этот проект; содействие при разработке оказывал GitHub Copilot — ИИ-помощник для программирования.
